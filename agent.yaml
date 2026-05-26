@@ -1,0 +1,37 @@
+spec_version: "0.1.0"
+name: autonomous-hr-chatbot
+version: 1.0.0
+description: >
+  An autonomous HR assistant agent that answers employee queries about timekeeping
+  policies, leave balances, and HR data. Powered by OpenAI GPT models (gpt-3.5-turbo
+  or gpt-5.2), it uses a ReAct-style agent loop with three tools: a Pinecone-backed
+  RAG tool for HR policy documents, a pandas dataframe tool for employee data lookups,
+  and a calculator for arithmetic. The v2 rewrite uses the OpenAI Responses API directly
+  with built-in file_search and typed function calling — no LangChain, no Pinecone.
+  Deployed as a Streamlit web app.
+author: stepanogil
+license: MIT
+
+model:
+  preferred: openai:gpt-4o
+  fallback:
+    - openai:gpt-3.5-turbo
+  constraints:
+    temperature: 0.0
+
+skills:
+  - timekeeping-policy-rag
+  - employee-data-lookup
+  - arithmetic-calculator
+
+runtime:
+  max_turns: 20
+  timeout: 120
+
+compliance:
+  risk_tier: standard
+  supervision:
+    human_in_the_loop: none
+    kill_switch: true
+  data_governance:
+    pii_handling: redact
